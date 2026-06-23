@@ -1,0 +1,11 @@
+[
+  {
+    "original_path": "unknown_suspicious_file",
+    "quarantine_path": "C:\\Users\\Naveen\\Documents\\blueteam_soc_final.zip2\\blueteam_soc_fixed\\data\\quarantine\\20260415_161210_unknown_suspicious_file.qtn",
+    "reason": "Persistence Mechanism Detected",
+    "alert_id": "ca269e1d-65e",
+    "quarantined_at": "2026-04-15T16:12:10.554675",
+    "safe_mode": true,
+    "restored": false
+  }
+]

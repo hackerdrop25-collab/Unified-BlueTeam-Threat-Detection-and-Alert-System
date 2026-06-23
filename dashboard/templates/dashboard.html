@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BlueTeam SOC - Threat Operations Center</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0f1a; --bg2:#0f1623; --surface:#131c2e; --surface2:#182236;
+  --border:rgba(99,140,210,0.12); --border-h:rgba(99,140,210,0.28);
+  --text:#e2e8f0; --text2:#94a3b8; --text3:#4a6080;
+  --blue:#3b82f6; --blue-bg:rgba(59,130,246,0.15); --blue-bdr:rgba(59,130,246,0.3);
+  --cyan:#06b6d4;
+  --critical:#ef4444; --c-bg:rgba(239,68,68,0.1); --c-bdr:rgba(239,68,68,0.35);
+  --high:#f97316;     --h-bg:rgba(249,115,22,0.1); --h-bdr:rgba(249,115,22,0.35);
+  --medium:#eab308;   --m-bg:rgba(234,179,8,0.1);  --m-bdr:rgba(234,179,8,0.35);
+  --low:#22c55e;      --l-bg:rgba(34,197,94,0.1);  --l-bdr:rgba(34,197,94,0.35);
+  --font:'DM Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+  --sw:228px; --th:56px; --r:10px; --rs:6px; --tr:0.18s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden;display:flex}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:4px}
+
+/* SIDEBAR */
+.sidebar{width:var(--sw);min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:200}
+.sb-brand{height:var(--th);display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sb-icon{width:32px;height:32px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;box-shadow:0 0 16px rgba(59,130,246,0.4);flex-shrink:0}
+.sb-text{font-size:13px;font-weight:700;color:var(--text);letter-spacing:0.02em;line-height:1.2}
+.sb-text span{display:block;font-size:10px;font-weight:400;color:var(--text3);letter-spacing:0.06em}
+.sb-sec{padding:20px 12px 8px;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:1px 8px;border-radius:var(--rs);color:var(--text2);cursor:pointer;transition:all var(--tr);font-size:13.5px;font-weight:500;text-decoration:none;user-select:none}
+.nav-item i{width:18px;text-align:center;font-size:13px;flex-shrink:0}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(59,130,246,0.2)}
+.nav-item.active i{color:var(--blue)}
+.nav-badge{margin-left:auto;background:var(--c-bg);border:1px solid var(--c-bdr);color:var(--critical);font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:10px;font-weight:700}
+.sb-footer{margin-top:auto;padding:16px 12px;border-top:1px solid var(--border)}
+.sys-status{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border-radius:var(--rs);font-size:12px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:all 0.3s}
+.status-dot.live{background:var(--low);box-shadow:0 0 6px var(--low);animation:pdot 2s infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:0.5}}
+.status-label{color:var(--text2);font-weight:500}
+
+/* PAGE WRAPPER */
+.pw{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOP BAR */
+.topbar{height:var(--th);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;flex-shrink:0}
+.tb-left{display:flex;align-items:center;gap:16px}
+.page-title{font-size:15px;font-weight:600;color:var(--text)}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-clock{font-family:var(--mono);font-size:12px;color:var(--text2);background:var(--surface);padding:4px 10px;border-radius:var(--rs);border:1px solid var(--border)}
+.sev-filter{display:flex;gap:4px}
+.f-btn{padding:4px 10px;border-radius:var(--rs);border:1px solid var(--border);background:transparent;color:var(--text3);font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;transition:all var(--tr);letter-spacing:0.04em}
+.f-btn:hover{color:var(--text);border-color:var(--border-h)}
+.f-btn.fa{color:var(--blue);border-color:var(--blue);background:var(--blue-bg)}
+.f-btn.fc.fa{color:var(--critical);border-color:var(--critical);background:var(--c-bg)}
+.f-btn.fh.fa{color:var(--high);border-color:var(--high);background:var(--h-bg)}
+.f-btn.fm.fa{color:var(--medium);border-color:var(--medium);background:var(--m-bg)}
+.f-btn.fl.fa{color:var(--low);border-color:var(--low);background:var(--l-bg)}
+.tb-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--rs);border:1px solid var(--border);background:var(--surface);color:var(--text2);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all var(--tr)}
+.tb-btn:hover{color:var(--text);border-color:var(--border-h);background:var(--surface2)}
+.tb-btn i{font-size:11px}
+
+/* CONTENT */
+.content{padding:20px 24px;flex:1}
+
+/* KPI */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden;transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);cursor:default}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0}
+.kpi:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.kpi.total::before{background:var(--blue)}.kpi.critical::before{background:var(--critical)}.kpi.high::before{background:var(--high)}.kpi.medium::before{background:var(--medium)}.kpi.low::before{background:var(--low)}
+.kpi-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:10px}
+.kpi.total .kpi-icon{background:var(--blue-bg);color:var(--blue)}.kpi.critical .kpi-icon{background:var(--c-bg);color:var(--critical)}.kpi.high .kpi-icon{background:var(--h-bg);color:var(--high)}.kpi.medium .kpi-icon{background:var(--m-bg);color:var(--medium)}.kpi.low .kpi-icon{background:var(--l-bg);color:var(--low)}
+.kpi label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:2px}
+.kpi .num{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1;color:var(--text);transition:color 0.3s}
+.kpi.critical .num{color:var(--critical)}.kpi.high .num{color:var(--high)}.kpi.medium .num{color:var(--medium)}.kpi.low .num{color:var(--low)}.kpi.total .num{color:var(--blue)}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+
+/* PANEL */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;background:rgba(255,255,255,0.015)}
+.ph-icon{display:flex;align-items:center;gap:8px}.ph-icon i{font-size:12px;color:var(--blue)}
+.panel-body{padding:14px}
+
+/* ALERT FEED */
+#alert-feed{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.alert-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--rs);border-left:3px solid var(--text3);transition:background var(--tr);animation:slideIn 0.25s ease;cursor:default}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.alert-row:hover{background:rgba(255,255,255,0.04)}
+.alert-row.CRITICAL{border-left-color:var(--critical);background:rgba(239,68,68,0.04)}
+.alert-row.HIGH{border-left-color:var(--high);background:rgba(249,115,22,0.03)}
+.alert-row.MEDIUM{border-left-color:var(--medium)}
+.alert-row.LOW{border-left-color:var(--low)}
+.a-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px}
+.CRITICAL .a-icon{background:var(--c-bg);color:var(--critical)}.HIGH .a-icon{background:var(--h-bg);color:var(--high)}.MEDIUM .a-icon{background:var(--m-bg);color:var(--medium)}.LOW .a-icon{background:var(--l-bg);color:var(--low)}
+.a-body{flex:1;min-width:0}
+.alert-title{font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.alert-meta{font-family:var(--mono);font-size:11px;color:var(--text3)}
+
+/* BADGES */
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:0.05em}
+.badge.CRITICAL{background:var(--c-bg);color:var(--critical);border:1px solid var(--c-bdr)}
+.badge.HIGH{background:var(--h-bg);color:var(--high);border:1px solid var(--h-bdr)}
+.badge.MEDIUM{background:var(--m-bg);color:var(--medium);border:1px solid var(--m-bdr)}
+.badge.LOW{background:var(--l-bg);color:var(--low);border:1px solid var(--l-bdr)}
+.badge.mitre{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bdr)}
+
+/* CHARTS */
+canvas{max-height:200px}
+
+/* SIM CONTROLS */
+.sim-controls{display:flex;flex-direction:column;gap:8px}
+select,input[type="text"]{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 12px;font-family:var(--font);font-size:13px;border-radius:var(--rs);outline:none;transition:border-color var(--tr);appearance:none}
+select:focus,input[type="text"]:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(59,130,246,0.15)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.btn{width:100%;padding:9px 16px;font-family:var(--font);font-size:13px;font-weight:600;border:none;border-radius:var(--rs);cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:0.02em}
+.btn-attack{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;box-shadow:0 4px 14px rgba(239,68,68,0.3)}
+.btn-attack:hover{box-shadow:0 4px 20px rgba(239,68,68,0.5);transform:translateY(-1px)}
+.btn-clear{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.btn-clear:hover{color:var(--text);border-color:var(--border-h)}
+#sim-status,#sim-status-full{font-family:var(--mono);font-size:11px;color:var(--low);min-height:16px;text-align:center}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid rgba(99,140,210,0.06);color:var(--text2);font-size:13px}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background var(--tr)}
+tbody tr:hover td{background:rgba(255,255,255,0.025);color:var(--text)}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,0.012)}
+tbody tr:nth-child(even):hover td{background:rgba(255,255,255,0.025)}
+#mitre-body tr.row-CRITICAL td{background:rgba(239,68,68,0.04)}
+#mitre-body tr.row-HIGH td{background:rgba(249,115,22,0.03)}
+
+/* TIMELINE */
+#timeline{max-height:200px;overflow-y:auto}
+.tl-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(99,140,210,0.07);font-size:12px}
+.tl-row:last-child{border-bottom:none}
+.tl-time{font-family:var(--mono);color:var(--text3);min-width:130px;font-size:11px}
+.tl-title{color:var(--text2);flex:1}
+
+/* SECTION DIVIDER */
+.sec-div{display:flex;align-items:center;gap:12px;margin:24px 0 16px}
+.sec-div-line{flex:1;height:1px;background:var(--border)}
+.sec-div-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sec-div-label i{color:var(--critical);font-size:12px}
+
+/* RESPONSE ENGINE */
+.resp-kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.resp-kpi{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;gap:12px;transition:border-color var(--tr)}
+.resp-kpi:hover{border-color:var(--border-h)}
+.rk-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.resp-kpi.blocked .rk-icon{background:var(--c-bg);color:var(--critical)}.resp-kpi.killed .rk-icon{background:var(--h-bg);color:var(--high)}.resp-kpi.quar .rk-icon{background:var(--m-bg);color:var(--medium)}.resp-kpi.actions .rk-icon{background:var(--blue-bg);color:var(--blue)}
+.resp-kpi label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:1px}
+.resp-num{font-family:var(--mono);font-size:1.5rem;font-weight:700;line-height:1;color:var(--text)}
+.resp-kpi.blocked .resp-num{color:var(--critical)}.resp-kpi.killed .resp-num{color:var(--high)}.resp-kpi.quar .resp-num{color:var(--medium)}.resp-kpi.actions .resp-num{color:var(--blue)}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.resp-table{width:100%;border-collapse:collapse;font-size:12px}
+.resp-table th{padding:7px 10px;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.resp-table td{padding:7px 10px;border-bottom:1px solid rgba(99,140,210,0.06);color:var(--text2)}
+.resp-table tbody tr:hover td{background:rgba(255,255,255,0.025)}
+.action-badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:0.04em;white-space:nowrap}
+.action-badge.block_ip{background:var(--c-bg);color:var(--critical);border:1px solid var(--c-bdr)}
+.action-badge.kill_process{background:var(--h-bg);color:var(--high);border:1px solid var(--h-bdr)}
+.action-badge.quarantine_file{background:var(--m-bg);color:var(--medium);border:1px solid var(--m-bdr)}
+.action-badge.disable_user{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bdr)}
+.action-badge.isolate_host{background:rgba(168,85,247,.1);color:#c084fc;border:1px solid rgba(168,85,247,.3)}
+.action-badge.alert_soc{background:rgba(6,182,212,.1);color:var(--cyan);border:1px solid rgba(6,182,212,.3)}
+.action-badge.log_only{background:rgba(74,96,128,.1);color:var(--text3);border:1px solid rgba(74,96,128,.2)}
+.action-badge.monitor{background:var(--l-bg);color:var(--low);border:1px solid var(--l-bdr)}
+.action-badge.unblock_ip{background:var(--l-bg);color:var(--low);border:1px solid var(--l-bdr)}
+.safe-mode-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--l-bdr);color:var(--low);background:var(--l-bg);letter-spacing:0.04em}
+.safe-mode-pill.live{border-color:var(--c-bdr);color:var(--critical);background:var(--c-bg)}
+.override-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text3);font-family:var(--font);font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--rs);cursor:pointer;transition:all var(--tr)}
+.override-btn:hover{border-color:var(--border-h);color:var(--text);background:var(--surface)}
+.override-btn.restore:hover{border-color:var(--l-bdr);color:var(--low)}
+.resp-status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.resp-status-dot.success{background:var(--low)}.resp-status-dot.failed{background:var(--critical)}
+
+/* LABELS (sim form) */
+.field-label{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.06em;text-transform:uppercase}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.kpi-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){:root{--sw:0px}.sidebar{transform:translateX(-228px)}.grid-2,.grid-3,.resp-grid{grid-template-columns:1fr}.resp-kpi-strip{grid-template-columns:repeat(2,1fr)}.kpi-strip{grid-template-columns:repeat(2,1fr)}.sev-filter{display:none}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="sb-text">BlueTeam SOC<span>THREAT OPS CENTER v2.0</span></div>
+  </div>
+  <div class="sb-sec">Navigation</div>
+  <a class="nav-item active" onclick="showSection('dashboard')" href="#">
+    <i class="fa-solid fa-gauge-high"></i> Dashboard
+    <span class="nav-badge" id="nav-badge-alerts">0</span>
+  </a>
+  <a class="nav-item" onclick="showSection('alerts')" href="#">
+    <i class="fa-solid fa-bell"></i> Live Alerts
+  </a>
+  <a class="nav-item" onclick="showSection('logs')" href="#">
+    <i class="fa-solid fa-list-ul"></i> Logs &amp; Timeline
+  </a>
+  <a class="nav-item" onclick="showSection('response')" href="#">
+    <i class="fa-solid fa-bolt"></i> Active Responses
+  </a>
+  <a class="nav-item" onclick="showSection('simulator')" href="#">
+    <i class="fa-solid fa-triangle-exclamation"></i> Attack Simulator
+  </a>
+  <div class="sb-sec">Intelligence</div>
+  <a class="nav-item" onclick="showSection('mitre')" href="#">
+    <i class="fa-solid fa-crosshairs"></i> MITRE ATT&amp;CK
+  </a>
+  <a class="nav-item" onclick="showSection('charts')" href="#">
+    <i class="fa-solid fa-chart-pie"></i> Analytics
+  </a>
+  <div class="sb-footer">
+    <div class="sys-status">
+      <div class="status-dot" id="sidebar-status-dot"></div>
+      <div>
+        <div class="status-label">SOC Monitor</div>
+        <div id="connection-status-text" style="color:var(--text3);font-size:11px;">Connecting-</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- PAGE WRAPPER -->
+<div class="pw">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <span class="page-title" id="page-title">Dashboard Overview</span>
+    </div>
+    <div class="tb-right">
+      <div class="sev-filter">
+        <button class="f-btn fa"    onclick="setFilter('ALL',this)">ALL</button>
+        <button class="f-btn fc"    onclick="setFilter('CRITICAL',this)">CRITICAL</button>
+        <button class="f-btn fh"    onclick="setFilter('HIGH',this)">HIGH</button>
+        <button class="f-btn fm"    onclick="setFilter('MEDIUM',this)">MEDIUM</button>
+        <button class="f-btn fl"    onclick="setFilter('LOW',this)">LOW</button>
+      </div>
+      <button class="tb-btn" onclick="manualRefresh()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+      <button class="tb-btn" onclick="clearAlerts()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <div class="tb-clock" id="clock">--:--:--</div>
+      <div id="connection-status" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- KPI Strip -->
+    <div class="kpi-strip">
+      <div class="kpi total">
+        <div class="kpi-icon"><i class="fa-solid fa-shield"></i></div>
+        <label>Total Alerts</label><div class="num" id="kpi-total">0</div>
+      </div>
+      <div class="kpi critical">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+        <label>Critical</label><div class="num" id="kpi-critical">0</div>
+      </div>
+      <div class="kpi high">
+        <div class="kpi-icon"><i class="fa-solid fa-fire"></i></div>
+        <label>High</label><div class="num" id="kpi-high">0</div>
+      </div>
+      <div class="kpi medium">
+        <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <label>Medium</label><div class="num" id="kpi-medium">0</div>
+      </div>
+      <div class="kpi low">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <label>Low</label><div class="num" id="kpi-low">0</div>
+      </div>
+    </div>
+
+    <!-- SEC: Dashboard -->
+    <div id="sec-dashboard">
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="ph-icon"><i class="fa-solid fa-rss"></i> Live Alert Feed</div>
+            <span id="alert-count" style="font-family:var(--mono);font-size:11px;color:var(--text3);">0 events</span>
+          </div>
+          <div class="panel-body" style="padding:10px;"><div id="alert-feed"></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="panel">
+            <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-chart-pie"></i> Severity Distribution</div></div>
+            <div class="panel-body" style="text-align:center;"><canvas id="chart-sev"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-play"></i> Quick Simulate</div></div>
+            <div class="panel-body">
+              <div class="sim-controls">
+                <select id="sim-scenario-dash"><option value="full_chain">Full APT Kill Chain</option></select>
+                <button class="btn btn-attack" onclick="runSimulationFrom()"><i class="fa-solid fa-bolt"></i> Launch Attack</button>
+                <div id="sim-status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-chart-bar"></i> Alerts by Detection Type</div></div>
+          <div class="panel-body"><canvas id="chart-det"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-clock-rotate-left"></i> Alert Timeline</div></div>
+          <div class="panel-body" style="padding:10px;"><div id="timeline"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC: Alerts -->
+    <div id="sec-alerts" style="display:none;">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="ph-icon"><i class="fa-solid fa-bell"></i> All Alerts</div>
+          <span id="alert-table-count" style="font-size:11px;color:var(--text3);">0 alerts</span>
+        </div>
+        <div style="overflow-x:auto;max-height:600px;overflow-y:auto;">
+          <table><thead><tr><th>Severity</th><th>Title</th><th>Detection</th><th>Host</th><th>User</th><th>Risk</th><th>MITRE</th><th>Time</th></tr></thead>
+          <tbody id="alerts-full-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC: Logs -->
+    <div id="sec-logs" style="display:none;">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-clock-rotate-left"></i> Alert Timeline</div></div>
+          <div class="panel-body" style="padding:10px;"><div id="timeline-logs" style="max-height:500px;overflow-y:auto;"></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-chart-bar"></i> Detection Breakdown</div></div>
+          <div class="panel-body"><canvas id="chart-det-2"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC: Response (container, populated by JS) -->
+    <div id="sec-response" style="display:none;"></div>
+
+    <!-- SEC: Simulator -->
+    <div id="sec-simulator" style="display:none;">
+      <div class="panel" style="max-width:520px;">
+        <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-triangle-exclamation"></i> Attack Simulator</div></div>
+        <div class="panel-body">
+          <div class="sim-controls">
+            <span class="field-label">Scenario</span>
+            <select id="sim-scenario"><option value="full_chain">Full APT Kill Chain</option></select>
+            <span class="field-label">Target Host</span>
+            <input id="sim-host" type="text" placeholder="WORKSTATION-01" value="WORKSTATION-01"/>
+            <span class="field-label">Username</span>
+            <input id="sim-user" type="text" placeholder="attacker" value="attacker"/>
+            <button class="btn btn-attack" onclick="runSimulation()"><i class="fa-solid fa-bolt"></i> Launch Attack Simulation</button>
+            <button class="btn btn-clear" onclick="clearAlerts()"><i class="fa-solid fa-trash-can"></i> Clear All Alerts</button>
+            <div id="sim-status-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC: MITRE -->
+    <div id="sec-mitre" style="display:none;">
+      <div class="panel">
+        <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-crosshairs"></i> MITRE ATT&amp;CK Coverage</div></div>
+        <div style="overflow-x:auto;">
+          <table id="mitre-table"><thead><tr><th>Technique ID</th><th>Tactic</th><th>Title</th><th>Severity</th><th>Risk Score</th><th>Host</th><th>Time</th></tr></thead>
+          <tbody id="mitre-body"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC: Analytics -->
+    <div id="sec-charts" style="display:none;">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-chart-pie"></i> Severity Distribution</div></div>
+          <div class="panel-body" style="text-align:center;"><canvas id="chart-sev-2"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="ph-icon"><i class="fa-solid fa-chart-bar"></i> Alerts by Detection Type</div></div>
+          <div class="panel-body"><canvas id="chart-det-3"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Response Panel (always in DOM, moved by JS) -->
+    <div id="response-panel-container" style="display:none;">
+      <div class="sec-div"><div class="sec-div-line"></div><div class="sec-div-label"><i class="fa-solid fa-bolt"></i>Active Prevention &amp; Response Engine</div><div class="sec-div-line"></div></div>
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-head">
+          <div class="ph-icon" style="color:var(--critical);"><i class="fa-solid fa-shield-virus"></i> Response Engine Control</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="safe-mode-indicator" class="safe-mode-pill"><i class="fa-solid fa-lock"></i> SAFE MODE</span>
+            <button class="override-btn" onclick="toggleSafeMode()"><i class="fa-solid fa-toggle-on"></i> Toggle Mode</button>
+            <button class="override-btn" onclick="clearResponseLogs()"><i class="fa-solid fa-eraser"></i> Clear Logs</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="resp-kpi-strip">
+            <div class="resp-kpi blocked"><div class="rk-icon"><i class="fa-solid fa-ban"></i></div><div><label>Blocked IPs</label><div class="resp-num" id="resp-blocked-count">0</div></div></div>
+            <div class="resp-kpi killed"><div class="rk-icon"><i class="fa-solid fa-skull"></i></div><div><label>Killed Processes</label><div class="resp-num" id="resp-killed-count">0</div></div></div>
+            <div class="resp-kpi quar"><div class="rk-icon"><i class="fa-solid fa-box-archive"></i></div><div><label>Quarantined Files</label><div class="resp-num" id="resp-quar-count">0</div></div></div>
+            <div class="resp-kpi actions"><div class="rk-icon"><i class="fa-solid fa-bolt-lightning"></i></div><div><label>Total Actions</label><div class="resp-num" id="resp-actions-count">0</div></div></div>
+          </div>
+          <div class="resp-grid">
+            <div class="panel" style="background:rgba(239,68,68,0.02);">
+              <div class="panel-head" style="color:var(--critical);"><div class="ph-icon" style="color:var(--critical);"><i class="fa-solid fa-ban"></i> Blocked IPs</div></div>
+              <div style="overflow-y:auto;max-height:180px;">
+                <table class="resp-table"><thead><tr><th>IP Address</th><th>Reason</th><th>Time</th><th></th></tr></thead><tbody id="blocked-ip-tbody"></tbody></table>
+              </div>
+            </div>
+            <div class="panel" style="background:rgba(249,115,22,0.02);">
+              <div class="panel-head"><div class="ph-icon" style="color:var(--high);"><i class="fa-solid fa-skull"></i> Killed Processes</div></div>
+              <div style="overflow-y:auto;max-height:180px;">
+                <table class="resp-table"><thead><tr><th>Process</th><th>Reason</th><th>Mode</th><th>Time</th></tr></thead><tbody id="killed-procs-tbody"></tbody></table>
+              </div>
+            </div>
+          </div>
+          <div class="panel" style="margin-bottom:12px;">
+            <div class="panel-head"><div class="ph-icon" style="color:var(--medium);"><i class="fa-solid fa-box-archive"></i> Quarantined Files</div></div>
+            <div style="overflow-y:auto;max-height:150px;">
+              <table class="resp-table"><thead><tr><th>Original Path</th><th>Quarantine Path</th><th>Mode</th><th>Time</th><th></th></tr></thead><tbody id="quarantine-tbody"></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div class="ph-icon"><i class="fa-solid fa-scroll"></i> Response Action History</div>
+              <span id="resp-log-count" style="font-size:11px;color:var(--text3);">0 actions</span>
+            </div>
+            <div style="overflow-y:auto;max-height:240px;overflow-x:auto;">
+              <table class="resp-table"><thead><tr><th>Time</th><th>Threat</th><th>Severity</th><th>Action</th><th>Status</th><th>Mode</th><th>Detail</th></tr></thead><tbody id="resp-log-tbody"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- .pw -->
+
+<script>
+// NAV
+const SECS={dashboard:'Dashboard Overview',alerts:'Live Alerts',logs:'Logs & Timeline',response:'Active Responses',simulator:'Attack Simulator',mitre:'MITRE ATT&CK Coverage',charts:'Analytics'};
+let activeSection='dashboard';
+function showSection(n){
+  Object.keys(SECS).forEach(k=>document.getElementById('sec-'+k).style.display=(k===n)?'':'none');
+  const rpc=document.getElementById('response-panel-container');
+  if(n==='response'){document.getElementById('sec-response').appendChild(rpc);rpc.style.display='';}
+  else rpc.style.display='none';
+  document.getElementById('page-title').textContent=SECS[n]||n;
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.classList.toggle('active',el.getAttribute('onclick')?.includes("'"+n+"'"));
+  });
+  activeSection=n;
+  if(n==='logs'&&!_li)initLogsChart();
+  if(n==='charts'&&!_ci)initAnalyticsCharts();
+}
+
+// CLOCK - live update every second, initialises immediately
+let _clockUTC = true;
+function _updateClock(){
+  const now = new Date();
+  const timeStr = _clockUTC
+    ? now.toISOString().slice(11,19) + ' UTC'
+    : now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' Local';
+  const el = document.getElementById('clock');
+  if(el) el.textContent = timeStr;
+}
+_updateClock(); // run immediately so clock shows on page load
+setInterval(_updateClock, 1000);
+// Click the clock to toggle UTC - Local
+const _clockEl = document.getElementById('clock');
+if(_clockEl){ _clockEl.style.cursor='pointer'; _clockEl.title='Click to toggle UTC / Local time'; _clockEl.addEventListener('click',()=>{_clockUTC=!_clockUTC;_updateClock();}); }
+
+// SOCKET
+const socket=io();
+socket.on('connect',()=>{
+  document.getElementById('sidebar-status-dot').classList.add('live');
+  document.getElementById('connection-status-text').textContent='Live';
+  const s=document.getElementById('connection-status');s.textContent='- LIVE';s.classList.add('live');
+});
+socket.on('disconnect',()=>{
+  document.getElementById('sidebar-status-dot').classList.remove('live');
+  document.getElementById('connection-status-text').textContent='Offline';
+  const s=document.getElementById('connection-status');s.textContent='- OFFLINE';s.classList.remove('live');
+});
+socket.on('new_alerts',data=>{
+  data.alerts.forEach(a=>prependAlert(a));
+  refreshStats(data.stats);updateTimeline(data.alerts);updateMitreTable(data.alerts);appendAlertsTable(data.alerts);
+  if(data.response)refreshResponsePanel(data.response);
+});
+socket.on('response_update',data=>refreshResponsePanel(data));
+
+// CHARTS
+const CG='rgba(99,140,210,0.08)',CT='#4a6080',CC=['#ef4444','#f97316','#eab308','#22c55e'];
+const sevChart=new Chart(document.getElementById('chart-sev').getContext('2d'),{type:'doughnut',data:{labels:['Critical','High','Medium','Low'],datasets:[{data:[0,0,0,0],backgroundColor:CC,borderColor:'#131c2e',borderWidth:3,hoverOffset:4}]},options:{plugins:{legend:{labels:{color:'#94a3b8',font:{family:'DM Sans',size:12},padding:12}}},cutout:'68%'}});
+const detChart=new Chart(document.getElementById('chart-det').getContext('2d'),{type:'bar',data:{labels:[],datasets:[{label:'Count',data:[],backgroundColor:'rgba(59,130,246,0.35)',borderColor:'#3b82f6',borderWidth:1,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:CT,font:{size:11}},grid:{color:CG}},y:{ticks:{color:CT,stepSize:1,font:{size:11}},grid:{color:CG}}}}});
+
+let _li=false,_ci=false,detChart2,sevChart2,detChart3,sevChart3,_lastStats=null;
+
+function initLogsChart(){
+  _li=true;
+  detChart2=new Chart(document.getElementById('chart-det-2').getContext('2d'),{type:'bar',data:{labels:[],datasets:[{label:'Count',data:[],backgroundColor:'rgba(59,130,246,0.35)',borderColor:'#3b82f6',borderWidth:1,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:CT},grid:{color:CG}},y:{ticks:{color:CT,stepSize:1},grid:{color:CG}}}}});
+  if(_lastStats)syncCharts(_lastStats);
+  document.getElementById('timeline-logs').innerHTML=document.getElementById('timeline').innerHTML;
+}
+
+function initAnalyticsCharts(){
+  _ci=true;
+  sevChart2=new Chart(document.getElementById('chart-sev-2').getContext('2d'),{type:'doughnut',data:{labels:['Critical','High','Medium','Low'],datasets:[{data:[0,0,0,0],backgroundColor:CC,borderColor:'#131c2e',borderWidth:3,hoverOffset:4}]},options:{plugins:{legend:{labels:{color:'#94a3b8',font:{family:'DM Sans',size:12},padding:12}}},cutout:'68%'}});
+  detChart3=new Chart(document.getElementById('chart-det-3').getContext('2d'),{type:'bar',data:{labels:[],datasets:[{label:'Count',data:[],backgroundColor:'rgba(59,130,246,0.35)',borderColor:'#3b82f6',borderWidth:1,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:CT},grid:{color:CG}},y:{ticks:{color:CT,stepSize:1},grid:{color:CG}}}}});
+  if(_lastStats)syncCharts(_lastStats);
+}
+
+function syncCharts(s){
+  const l=Object.keys(s.by_detection||{}),d=Object.values(s.by_detection||{}),sv=[s.CRITICAL||0,s.HIGH||0,s.MEDIUM||0,s.LOW||0];
+  if(detChart2){detChart2.data.labels=l;detChart2.data.datasets[0].data=d;detChart2.update();}
+  if(sevChart2){sevChart2.data.datasets[0].data=sv;sevChart2.update();}
+  if(detChart3){detChart3.data.labels=l;detChart3.data.datasets[0].data=d;detChart3.update();}
+  if(sevChart3){sevChart3.data.datasets[0].data=sv;sevChart3.update();}
+}
+
+// LOAD INITIAL
+async function loadInitial(){
+  const [ar,sr,scr]=await Promise.all([fetch('/api/alerts?limit=50'),fetch('/api/stats'),fetch('/api/scenarios')]);
+  const alerts=await ar.json(),stats=await sr.json(),scens=await scr.json();
+  alerts.slice().reverse().forEach(a=>prependAlert(a));
+  refreshStats(stats);updateTimeline(alerts.slice(0,20));updateMitreTable(alerts.filter(a=>a.mitre_id));appendAlertsTable(alerts.slice().reverse());
+  const opts=scens.map(s=>`<option value="${s}">${s.replace(/_/g,' ').toUpperCase()}</option>`).join('');
+  document.getElementById('sim-scenario').innerHTML=opts;
+  document.getElementById('sim-scenario-dash').innerHTML=opts;
+}
+
+// FILTER
+let _cf='ALL';
+function setFilter(sev,btn){
+  _cf=sev;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('fa'));
+  btn.classList.add('fa');
+  document.querySelectorAll('#alert-feed .alert-row').forEach(r=>{
+    r.style.display=(_cf==='ALL'||r.classList.contains(_cf))?'':'none';
+  });
+}
+
+// ALERT DOM
+const SICON={CRITICAL:'circle-exclamation',HIGH:'fire',MEDIUM:'triangle-exclamation',LOW:'circle-check'};
+function prependAlert(a){
+  const feed=document.getElementById('alert-feed');
+  const div=document.createElement('div');
+  div.className=`alert-row ${a.severity}`;
+  div.innerHTML=`<div class="a-icon"><i class="fa-solid fa-${SICON[a.severity]||'bell'}"></i></div><div class="a-body"><div class="alert-title"><span class="badge ${a.severity}">${a.severity}</span>${a.mitre_id?`<span class="badge mitre">${a.mitre_id}</span>`:''} ${a.title}</div><div class="alert-meta">${a.timestamp.slice(0,19)} &nbsp;-&nbsp; ${a.hostname} &nbsp;-&nbsp; ${a.username||'-'} &nbsp;-&nbsp; Risk: ${a.risk_score}/100</div></div>`;
+  feed.prepend(div);
+  document.getElementById('alert-count').textContent=`${feed.children.length} events`;
+  document.getElementById('nav-badge-alerts').textContent=feed.children.length;
+  while(feed.children.length>150)feed.removeChild(feed.lastChild);
+  if(_cf!=='ALL')document.querySelectorAll('#alert-feed .alert-row').forEach(r=>{r.style.display=(_cf==='ALL'||r.classList.contains(_cf))?'':'none';});
+}
+
+// FULL ALERTS TABLE
+function appendAlertsTable(alerts){
+  const tbody=document.getElementById('alerts-full-tbody');
+  alerts.forEach(a=>{
+    const tr=document.createElement('tr');
+    if(a.severity==='CRITICAL')tr.className='row-CRITICAL';
+    else if(a.severity==='HIGH')tr.className='row-HIGH';
+    tr.innerHTML=`<td><span class="badge ${a.severity}">${a.severity}</span></td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.title}</td><td style="font-size:11px;color:var(--text3);">${a.detection||'-'}</td><td style="font-family:var(--mono);font-size:11px;">${a.hostname||'-'}</td><td>${a.username||'-'}</td><td style="font-family:var(--mono);font-size:11px;">${a.risk_score}/100</td><td>${a.mitre_id?`<span class="badge mitre">${a.mitre_id}</span>`:'-'}</td><td style="font-family:var(--mono);font-size:11px;white-space:nowrap;">${(a.timestamp||'').slice(0,19)}</td>`;
+    tbody.prepend(tr);
+    while(tbody.children.length>200)tbody.removeChild(tbody.lastChild);
+  });
+  document.getElementById('alert-table-count').textContent=`${tbody.children.length} alerts`;
+}
+
+// STATS
+function refreshStats(stats){
+  _lastStats=stats;
+  ['total','critical','high','medium','low'].forEach(k=>document.getElementById('kpi-'+k).textContent=stats[k.toUpperCase()]||stats[k]||0);
+  document.getElementById('kpi-total').textContent=stats.total||0;
+  sevChart.data.datasets[0].data=[stats.CRITICAL||0,stats.HIGH||0,stats.MEDIUM||0,stats.LOW||0];
+  sevChart.update();
+  if(stats.by_detection){
+    detChart.data.labels=Object.keys(stats.by_detection);
+    detChart.data.datasets[0].data=Object.values(stats.by_detection);
+    detChart.update();
+  }
+  syncCharts(stats);
+}
+
+// TIMELINE
+function updateTimeline(alerts){
+  const tl=document.getElementById('timeline');
+  alerts.forEach(a=>{
+    const row=document.createElement('div');row.className='tl-row';
+    row.innerHTML=`<span class="tl-time">${(a.timestamp||'').slice(0,19)}</span><span class="badge ${a.severity}" style="min-width:68px;text-align:center;">${a.severity}</span><span class="tl-title">${a.title}</span>`;
+    tl.prepend(row);while(tl.children.length>50)tl.removeChild(tl.lastChild);
+  });
+  if(_li)document.getElementById('timeline-logs').innerHTML=tl.innerHTML;
+}
+
+// MITRE TABLE
+function updateMitreTable(alerts){
+  const tbody=document.getElementById('mitre-body');
+  alerts.filter(a=>a.mitre_id).forEach(a=>{
+    const tr=document.createElement('tr');
+    if(a.severity==='CRITICAL')tr.className='row-CRITICAL';
+    else if(a.severity==='HIGH')tr.className='row-HIGH';
+    tr.innerHTML=`<td><span class="badge mitre">${a.mitre_id}</span></td><td style="font-size:12px;">${a.mitre_tactic||'-'}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.title}</td><td><span class="badge ${a.severity}">${a.severity}</span></td><td style="font-family:var(--mono);font-size:12px;">${a.risk_score}/100</td><td style="font-family:var(--mono);font-size:12px;">${a.hostname||'-'}</td><td style="font-family:var(--mono);font-size:11px;">${(a.timestamp||'').slice(0,19)}</td>`;
+    tbody.prepend(tr);while(tbody.children.length>80)tbody.removeChild(tbody.lastChild);
+  });
+}
+
+// SIMULATION
+async function runSimulation(){
+  const s=document.getElementById('sim-scenario').value,h=document.getElementById('sim-host').value||'WORKSTATION-01',u=document.getElementById('sim-user').value||'attacker';
+  await _doSim(s,h,u,document.getElementById('sim-status-full'));
+}
+async function runSimulationFrom(){
+  await _doSim(document.getElementById('sim-scenario-dash').value,'WORKSTATION-01','attacker',document.getElementById('sim-status'));
+}
+async function _doSim(scenario,host,user,el){
+  if(el)el.textContent='- Injecting attack events-';
+  console.log('[SOC] Simulation starting:', {scenario, host, user});
+  try{
+    const r=await fetch('/api/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario,host,user})});
+    if(!r.ok){ const errText=await r.text(); throw new Error('HTTP '+r.status+': '+errText); }
+    const d=await r.json();
+    console.log('[SOC] Simulation response:', d);
+    if(d.error){
+      if(el){el.textContent='- '+d.error;el.style.color='var(--critical)';}
+      console.error('[SOC] Simulation error:', d.error);
+      setTimeout(()=>{if(el){el.textContent='';el.style.color='';}},5000);
+      return;
+    }
+    if(el){el.textContent='- '+d.scenario+' launched - refreshing alerts-';el.style.color='var(--low)';}
+    setTimeout(async()=>{
+      console.log('[SOC] Auto-refreshing after simulation (pass 1)-');
+      await manualRefresh();
+      if(el)el.textContent='- '+d.scenario+' complete - dashboard updated';
+    }, 2000);
+    setTimeout(async()=>{
+      console.log('[SOC] Auto-refreshing after simulation (pass 2)-');
+      await manualRefresh();
+      setTimeout(()=>{if(el){el.textContent='';el.style.color='';}},2000);
+    }, 6000);
+  }catch(err){
+    console.error('[SOC] Simulation fetch failed:', err);
+    if(el){el.textContent='- Error: '+err.message;el.style.color='var(--critical)';}
+    setTimeout(()=>{if(el){el.textContent='';el.style.color='';}},6000);
+  }
+}
+async function clearAlerts(){
+  await fetch('/api/clear',{method:'POST'});
+  ['alert-feed','timeline','mitre-body','alerts-full-tbody'].forEach(id=>document.getElementById(id).innerHTML='');
+  document.getElementById('alert-count').textContent='0 events';
+  document.getElementById('nav-badge-alerts').textContent='0';
+  document.getElementById('alert-table-count').textContent='0 alerts';
+  refreshStats({total:0,CRITICAL:0,HIGH:0,MEDIUM:0,LOW:0,by_detection:{}});
+}
+async function manualRefresh(){
+  const[ar,sr]=await Promise.all([fetch('/api/alerts?limit=50'),fetch('/api/stats')]);
+  const alerts=await ar.json(),stats=await sr.json();
+  refreshStats(stats);updateTimeline(alerts.slice(0,10));updateMitreTable(alerts.filter(a=>a.mitre_id));loadResponseSummary();
+}
+
+// RESPONSE ENGINE
+async function loadResponseSummary(){
+  try{const r=await fetch('/api/response/summary');refreshResponsePanel(await r.json());}catch(e){}
+}
+function refreshResponsePanel(data){
+  if(!data)return;
+  const c=data.counts||{};
+  document.getElementById('resp-blocked-count').textContent=c.blocked_ips||0;
+  document.getElementById('resp-killed-count').textContent=c.killed_processes||0;
+  document.getElementById('resp-quar-count').textContent=c.quarantined_files||0;
+  document.getElementById('resp-actions-count').textContent=c.total_actions||0;
+  const pill=document.getElementById('safe-mode-indicator');
+  if(data.safe_mode===false){pill.innerHTML='<i class="fa-solid fa-lock-open"></i> LIVE MODE';pill.classList.add('live');}
+  else{pill.innerHTML='<i class="fa-solid fa-lock"></i> SAFE MODE';pill.classList.remove('live');}
+  if(data.blocked_ips!==undefined)renderBlockedIps(data.blocked_ips);
+  if(data.killed_processes!==undefined)renderKilledProcs(data.killed_processes);
+  if(data.quarantined_files!==undefined)renderQuarantined(data.quarantined_files);
+  if(data.response_logs!==undefined)renderResponseLogs(data.response_logs);
+}
+function _mode(sm){return sm?'<span style="color:var(--low);font-size:10px;font-family:var(--mono);">SIM</span>':'<span style="color:var(--critical);font-size:10px;font-family:var(--mono);">LIVE</span>';}
+function renderBlockedIps(ips){
+  const tb=document.getElementById('blocked-ip-tbody');tb.innerHTML='';
+  if(!ips||!ips.length){tb.innerHTML='<tr><td colspan="4" style="color:var(--text3);text-align:center;padding:12px;font-size:12px;">No IPs blocked</td></tr>';return;}
+  ips.slice().reverse().forEach(e=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-family:var(--mono);font-size:11px;">${e.ip}</td><td style="font-size:11px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${e.reason}">${e.reason||'-'}</td><td style="font-family:var(--mono);font-size:10px;color:var(--text3);">${(e.blocked_at||'').slice(0,19)}</td><td>${_mode(e.safe_mode)} <button class="override-btn" onclick="unblockIp('${e.ip}')">Unblock</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderKilledProcs(procs){
+  const tb=document.getElementById('killed-procs-tbody');tb.innerHTML='';
+  if(!procs||!procs.length){tb.innerHTML='<tr><td colspan="4" style="color:var(--text3);text-align:center;padding:12px;font-size:12px;">No processes terminated</td></tr>';return;}
+  procs.slice().reverse().forEach(e=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-family:var(--mono);font-size:11px;">${e.process_name}</td><td style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;" title="${e.reason}">${e.reason||'-'}</td><td>${_mode(e.safe_mode)}</td><td style="font-family:var(--mono);font-size:10px;color:var(--text3);">${(e.killed_at||'').slice(0,19)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderQuarantined(files){
+  const tb=document.getElementById('quarantine-tbody');tb.innerHTML='';
+  const active=(files||[]).filter(f=>!f.restored);
+  if(!active.length){tb.innerHTML='<tr><td colspan="5" style="color:var(--text3);text-align:center;padding:12px;font-size:12px;">No quarantined files</td></tr>';return;}
+  active.slice().reverse().forEach(e=>{
+    const tr=document.createElement('tr'),qp=e.quarantine_path||'';
+    tr.innerHTML=`<td style="font-family:var(--mono);font-size:10px;max-width:130px;overflow:hidden;text-overflow:ellipsis;" title="${e.original_path}">${e.original_path||'-'}</td><td style="font-family:var(--mono);font-size:10px;max-width:130px;overflow:hidden;text-overflow:ellipsis;" title="${qp}">${qp.split(/[/\\]/).pop()||'-'}</td><td>${_mode(e.safe_mode)}</td><td style="font-family:var(--mono);font-size:10px;color:var(--text3);">${(e.quarantined_at||'').slice(0,19)}</td><td><button class="override-btn restore" onclick="restoreFile('${qp.replace(/'/g,"\\'")}')">Restore</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderResponseLogs(logs){
+  const tb=document.getElementById('resp-log-tbody'),cnt=document.getElementById('resp-log-count');
+  tb.innerHTML='';
+  if(!logs||!logs.length){tb.innerHTML='<tr><td colspan="7" style="color:var(--text3);text-align:center;padding:12px;font-size:12px;">No response actions yet</td></tr>';cnt.textContent='0 actions';return;}
+  cnt.textContent=`${logs.length} actions`;
+  logs.forEach(e=>{
+    const tr=document.createElement('tr'),ac=(e.action||'').replace(/[^a-z_]/g,'');
+    const dot=e.success?'<span class="resp-status-dot success"></span>':'<span class="resp-status-dot failed"></span>';
+    tr.innerHTML=`<td style="font-family:var(--mono);font-size:10px;white-space:nowrap;color:var(--text3);">${(e.time||'').slice(0,19)}</td><td style="font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${e.threat}">${e.threat||'-'}</td><td><span class="badge ${e.severity||'LOW'}">${e.severity||'LOW'}</span></td><td><span class="action-badge ${ac}">${(e.action||'').replace(/_/g,' ').toUpperCase()}</span></td><td>${dot}${e.status||'-'}</td><td>${_mode(e.safe_mode)}</td><td style="font-size:10px;color:var(--text3);max-width:200px;overflow:hidden;text-overflow:ellipsis;" title="${e.detail||''}">${e.detail||'-'}</td>`;
+    tb.appendChild(tr);while(tb.children.length>100)tb.removeChild(tb.lastChild);
+  });
+}
+async function unblockIp(ip){
+  const r=await fetch('/api/response/unblock_ip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ip})});
+  const d=await r.json();if(d.success)loadResponseSummary();else alert(`Unblock failed: ${d.reason||JSON.stringify(d)}`);
+}
+async function restoreFile(qp){
+  const r=await fetch('/api/response/restore_file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quarantine_path:qp})});
+  const d=await r.json();if(d.success)loadResponseSummary();else alert(`Restore failed: ${d.reason||JSON.stringify(d)}`);
+}
+async function toggleSafeMode(){
+  const r=await fetch('/api/response/safe_mode'),cur=await r.json(),next=!cur.safe_mode;
+  if(!confirm(next?'Switch to SAFE MODE?':'[WARN] Switch to LIVE MODE? Real OS actions will execute!'))return;
+  await fetch('/api/response/safe_mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({safe_mode:next})});
+  loadResponseSummary();
+}
+async function clearResponseLogs(){
+  await fetch('/api/response/clear_logs',{method:'POST'});loadResponseSummary();
+}
+
+// BOOT
+loadInitial();
+loadResponseSummary();
+setInterval(loadResponseSummary,5000);
+setInterval(manualRefresh,10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "process_name": "'powershell.exe",
+    "pid": 0,
+    "reason": "Suspicious Process: powershell.exe",
+    "alert_id": "64a0566b-d19",
+    "killed_at": "2026-04-15T16:12:10.475014",
+    "safe_mode": true,
+    "actually_killed": true,
+    "pids_killed": []
+  },
+  {
+    "process_name": "suspicious_process.exe",
+    "pid": 0,
+    "reason": "C2 Connection - 194.165.16.0:4444",
+    "alert_id": "c34abfdc-766",
+    "killed_at": "2026-04-15T16:12:10.641185",
+    "safe_mode": true,
+    "actually_killed": true,
+    "pids_killed": []
+  },
+  {
+    "process_name": "mimikatz.exe",
+    "pid": 0,
+    "reason": "Credential Dumping Detected",
+    "alert_id": "7daadc2b-ac9",
+    "killed_at": "2026-04-15T16:12:10.749281",
+    "safe_mode": true,
+    "actually_killed": true,
+    "pids_killed": []
+  }
+]
