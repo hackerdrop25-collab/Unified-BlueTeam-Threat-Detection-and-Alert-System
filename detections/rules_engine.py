@@ -301,6 +301,31 @@ def detect_credential_dump(events: List[SecurityEvent]) -> List[Alert]:
     return alerts
 
 
+# == Rule 9: Reconnaissance / Discovery ====================
+
+def detect_reconnaissance(events: List[SecurityEvent]) -> List[Alert]:
+    alerts = []
+    recon_procs = ["whoami.exe", "ipconfig.exe", "systeminfo.exe", "netstat.exe"]
+    for ev in events:
+        if ev.category != "process":
+            continue
+        proc = ev.process_name.lower()
+        if proc in recon_procs:
+            alerts.append(_make_alert(
+                title        = f"Reconnaissance Command Executed - {proc}",
+                description  = f"Discovery command '{proc}' executed on {ev.hostname} by {ev.username}.",
+                severity     = "LOW",
+                risk         = 25,
+                detection    = "reconnaissance",
+                hostname     = ev.hostname,
+                username     = ev.username,
+                events       = [ev],
+                recommended  = "Verify if execution was part of standard administration or user activity.",
+                auto_response= "Log event; no automated action required.",
+            ))
+    return alerts
+
+
 # == Master runner =========================================
 
 ALL_RULES = [
@@ -312,6 +337,7 @@ ALL_RULES = [
     detect_c2_connections,
     detect_lateral_movement,
     detect_credential_dump,
+    detect_reconnaissance,
 ]
 
 def run_all_rules(events: List[SecurityEvent]) -> List[Alert]:

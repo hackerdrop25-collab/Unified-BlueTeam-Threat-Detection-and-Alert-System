@@ -61,6 +61,7 @@ MITRE_MAP = {
     "c2_connection"       : {"id": "T1071",  "tactic": "Command and Control"},
     "data_exfiltration"   : {"id": "T1041",  "tactic": "Exfiltration"},
     "credential_dump"     : {"id": "T1003",  "tactic": "Credential Access"},
+    "reconnaissance"      : {"id": "T1082",  "tactic": "Discovery"},
 }
 
 # == Risk weights per detection type =======================
@@ -75,6 +76,7 @@ RISK_WEIGHTS = {
     "credential_dump"     : 95,
     "failed_login"        : 10,
     "successful_login"    : 5,
+    "reconnaissance"      : 25,
 }
 
 # == Email alert config (fill in to enable) ================

@@ -123,6 +123,40 @@ def scenario_lateral_movement(host="WORKSTATION-01", user="jdoe"):
     }]
 
 
+def scenario_low(host="WORKSTATION-01", user="attacker"):
+    return [{
+        "EventID"    : "1",
+        "TimeCreated": _now(),
+        "Computer"   : host,
+        "User"       : user,
+        "Image"      : "C:\\Windows\\System32\\whoami.exe",
+        "ProcessId"  : str(random.randint(1000, 9000)),
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "CommandLine": "whoami",
+    }]
+
+
+def scenario_medium(host="WORKSTATION-01", user="attacker"):
+    return [{
+        "EventID"    : "1",
+        "TimeCreated": _now(),
+        "Computer"   : host,
+        "User"       : user,
+        "Image"      : "C:\\Windows\\System32\\cmd.exe",
+        "ProcessId"  : str(random.randint(1000, 9000)),
+        "ParentImage": "C:\\Windows\\System32\\explorer.exe",
+        "CommandLine": "cmd.exe /c echo 'testing medium severity'",
+    }]
+
+
+def scenario_high(host="WORKSTATION-01", user="attacker"):
+    return scenario_persistence(host=host, user=user)
+
+
+def scenario_critical(host="WORKSTATION-01", user="attacker"):
+    return scenario_c2_connection(host=host, user=user)
+
+
 # == Compose full attack chain =============================
 
 ALL_SCENARIOS = {
@@ -134,6 +168,10 @@ ALL_SCENARIOS = {
     "c2_connection"        : scenario_c2_connection,
     "persistence"          : scenario_persistence,
     "lateral_movement"     : scenario_lateral_movement,
+    "low"                  : scenario_low,
+    "medium"               : scenario_medium,
+    "high"                 : scenario_high,
+    "critical"             : scenario_critical,
 }
 
 
