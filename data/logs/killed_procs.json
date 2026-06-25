@@ -1,10 +1,10 @@
 [
   {
-    "process_name": "'powershell.exe",
+    "process_name": "mimikatz.exe",
     "pid": 0,
-    "reason": "Suspicious Process: powershell.exe",
-    "alert_id": "64a0566b-d19",
-    "killed_at": "2026-04-15T16:12:10.475014",
+    "reason": "Credential Dumping Detected",
+    "alert_id": "debc217d-95e",
+    "killed_at": "2026-06-25T05:50:56.572056",
     "safe_mode": true,
     "actually_killed": true,
     "pids_killed": []
@@ -12,139 +12,9 @@
   {
     "process_name": "suspicious_process.exe",
     "pid": 0,
-    "reason": "C2 Connection - 194.165.16.0:4444",
-    "alert_id": "c34abfdc-766",
-    "killed_at": "2026-04-15T16:12:10.641185",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "mimikatz.exe",
-    "pid": 0,
-    "reason": "Credential Dumping Detected",
-    "alert_id": "7daadc2b-ac9",
-    "killed_at": "2026-04-15T16:12:10.749281",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "'powershell.exe",
-    "pid": 0,
-    "reason": "Suspicious Process: powershell.exe",
-    "alert_id": "109b4c52-c3d",
-    "killed_at": "2026-06-25T04:21:07.612580",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "suspicious_process.exe",
-    "pid": 0,
-    "reason": "C2 Connection - 194.165.16.0:4444",
-    "alert_id": "4024991c-6b3",
-    "killed_at": "2026-06-25T04:21:07.988356",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "mimikatz.exe",
-    "pid": 0,
-    "reason": "Credential Dumping Detected",
-    "alert_id": "50f166dd-330",
-    "killed_at": "2026-06-25T04:21:08.140844",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "'powershell.exe",
-    "pid": 0,
-    "reason": "Suspicious Process: powershell.exe",
-    "alert_id": "2376c530-f80",
-    "killed_at": "2026-06-25T04:21:48.374606",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "suspicious_process.exe",
-    "pid": 0,
-    "reason": "C2 Connection - 194.165.16.0:4444",
-    "alert_id": "6005c5d6-257",
-    "killed_at": "2026-06-25T04:21:48.758912",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "mimikatz.exe",
-    "pid": 0,
-    "reason": "Credential Dumping Detected",
-    "alert_id": "c8a2e3b2-e9b",
-    "killed_at": "2026-06-25T04:21:48.924988",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "'powershell.exe",
-    "pid": 0,
-    "reason": "Suspicious Process: powershell.exe",
-    "alert_id": "b664d323-ecf",
-    "killed_at": "2026-06-25T04:26:04.697077",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "'powershell.exe",
-    "pid": 0,
-    "reason": "Suspicious Process: powershell.exe",
-    "alert_id": "d06a6857-e8f",
-    "killed_at": "2026-06-25T04:26:04.786150",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "suspicious_process.exe",
-    "pid": 0,
-    "reason": "C2 Connection - 194.165.16.0:4444",
-    "alert_id": "22d49072-d04",
-    "killed_at": "2026-06-25T04:26:05.325988",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "suspicious_process.exe",
-    "pid": 0,
-    "reason": "C2 Connection - 185.220.101.0:4444",
-    "alert_id": "e6499925-8f8",
-    "killed_at": "2026-06-25T04:26:05.425640",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "mimikatz.exe",
-    "pid": 0,
-    "reason": "Credential Dumping Detected",
-    "alert_id": "e4307cc8-479",
-    "killed_at": "2026-06-25T04:26:05.611212",
-    "safe_mode": true,
-    "actually_killed": true,
-    "pids_killed": []
-  },
-  {
-    "process_name": "mimikatz.exe",
-    "pid": 0,
-    "reason": "Credential Dumping Detected",
-    "alert_id": "977bcd16-fb7",
-    "killed_at": "2026-06-25T04:26:05.750630",
+    "reason": "C2 Connection - 10.10.99.99:4444",
+    "alert_id": "d7479c91-51f",
+    "killed_at": "2026-06-25T06:06:11.133274",
     "safe_mode": true,
     "actually_killed": true,
     "pids_killed": []

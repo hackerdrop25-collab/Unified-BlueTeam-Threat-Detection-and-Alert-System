@@ -1,184 +1,42 @@
 [
   {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:11:59.020663",
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T06:01:02.145558",
     "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.115",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:00.020718",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.107",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:01.020739",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.119",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:02.020755",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.103",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:03.020766",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.102",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:04.020776",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.112",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:05.020786",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.115",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4624",
-    "TimeCreated": "2026-04-15T16:12:11.020796",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.110",
-    "LogonType": "3"
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
   },
   {
     "EventID": "4672",
-    "TimeCreated": "2026-04-15T16:12:06.121295",
+    "TimeCreated": "2026-06-25T06:01:20.729759",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T06:01:20.938643",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T06:01:21.224100",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T06:01:36.628683",
     "Computer": "WORKSTATION-01",
     "SubjectUserName": "attacker",
     "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:39.300622",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.120",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:40.300756",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.106",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:41.300816",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.108",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:42.301013",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.115",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:43.301423",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.105",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:44.301499",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.109",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:45.301563",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.116",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:12:46.303232",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.108",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:04.263292",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.102",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:05.263427",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.118",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:06.263529",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.110",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:07.263572",
+    "TimeCreated": "2026-06-25T06:03:09.487079",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.104",
@@ -187,25 +45,7 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:08.263595",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.103",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:09.263615",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.116",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:10.263634",
+    "TimeCreated": "2026-06-25T06:03:10.487285",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.107",
@@ -214,16 +54,7 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:13:11.263654",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.119",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:08.632049",
+    "TimeCreated": "2026-06-25T06:03:11.487320",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.114",
@@ -232,34 +63,34 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:09.633225",
+    "TimeCreated": "2026-06-25T06:03:12.487345",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.118",
+    "IpAddress": "192.168.1.113",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:10.633587",
+    "TimeCreated": "2026-06-25T06:03:13.487369",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.111",
+    "IpAddress": "192.168.1.107",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:11.634707",
+    "TimeCreated": "2026-06-25T06:03:14.487386",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.114",
+    "IpAddress": "192.168.1.116",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:12.634922",
+    "TimeCreated": "2026-06-25T06:03:15.487409",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.117",
@@ -268,25 +99,34 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:13.634995",
+    "TimeCreated": "2026-06-25T06:03:16.487425",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.110",
+    "IpAddress": "192.168.1.100",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:14.635041",
+    "TimeCreated": "2026-06-25T06:03:43.543489",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.111",
+    "IpAddress": "192.168.1.105",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-04-15T16:22:15.635083",
+    "TimeCreated": "2026-06-25T06:03:44.543545",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.105",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:03:45.543583",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.115",
@@ -295,34 +135,43 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:15.125400",
+    "TimeCreated": "2026-06-25T06:03:46.543610",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.114",
+    "IpAddress": "192.168.1.104",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:16.125447",
+    "TimeCreated": "2026-06-25T06:03:47.543632",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.118",
+    "IpAddress": "192.168.1.112",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:17.125464",
+    "TimeCreated": "2026-06-25T06:03:48.543658",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.109",
+    "IpAddress": "192.168.1.100",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:18.125476",
+    "TimeCreated": "2026-06-25T06:03:49.543687",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.119",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:03:50.543925",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.107",
@@ -331,25 +180,43 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:19.125486",
+    "TimeCreated": "2026-06-25T06:04:50.005689",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.108",
+    "IpAddress": "192.168.1.113",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:20.125496",
+    "TimeCreated": "2026-06-25T06:04:51.005815",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.106",
+    "IpAddress": "192.168.1.113",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T04:22:21.125505",
+    "TimeCreated": "2026-06-25T06:04:52.014148",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.120",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:04:53.014343",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.104",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:04:54.014414",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.112",
@@ -357,48 +224,8 @@
     "SubStatus": "0xC000006A"
   },
   {
-    "EventID": "4624",
-    "TimeCreated": "2026-06-25T04:22:27.125522",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.110",
-    "LogonType": "3"
-  },
-  {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T04:22:22.225743",
-    "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
-  },
-  {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T04:26:54.656313",
-    "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
-  },
-  {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:10.315647",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.114",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:11.315725",
-    "Computer": "WORKSTATION-01",
-    "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.100",
-    "LogonType": "3",
-    "SubStatus": "0xC000006A"
-  },
-  {
-    "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:12.315750",
+    "TimeCreated": "2026-06-25T06:04:55.014484",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.116",
@@ -407,34 +234,70 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:13.315770",
+    "TimeCreated": "2026-06-25T06:04:56.014535",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.118",
+    "IpAddress": "192.168.1.106",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:14.315800",
+    "TimeCreated": "2026-06-25T06:04:57.014597",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.101",
+    "IpAddress": "192.168.1.100",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:15.315817",
+    "TimeCreated": "2026-06-25T06:05:02.110855",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.115",
+    "IpAddress": "192.168.1.114",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:16.315831",
+    "TimeCreated": "2026-06-25T06:05:03.111060",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.106",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:05:04.111213",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.120",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:05:05.111271",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.109",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:05:06.111306",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.109",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:05:07.111339",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
     "IpAddress": "192.168.1.112",
@@ -443,39 +306,20 @@
   },
   {
     "EventID": "4625",
-    "TimeCreated": "2026-06-25T05:02:17.315848",
+    "TimeCreated": "2026-06-25T06:05:08.111369",
     "Computer": "WORKSTATION-01",
     "TargetUserName": "attacker",
-    "IpAddress": "192.168.1.100",
+    "IpAddress": "192.168.1.105",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
   },
   {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T05:02:30.012900",
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T06:05:09.111397",
     "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
-  },
-  {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T05:25:04.252165",
-    "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
-  },
-  {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T05:25:32.003795",
-    "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
-  },
-  {
-    "EventID": "4672",
-    "TimeCreated": "2026-06-25T05:45:41.797508",
-    "Computer": "WORKSTATION-01",
-    "SubjectUserName": "attacker",
-    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.118",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
   }
 ]

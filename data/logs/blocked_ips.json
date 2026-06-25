@@ -1,25 +1,17 @@
 [
   {
     "ip": "185.220.101.0",
-    "reason": "Successful Login After 7 Failures - attacker",
-    "alert_id": "8865efad-4bb",
-    "blocked_at": "2026-04-15T16:12:10.440727",
+    "reason": "Credential Dumping Detected",
+    "alert_id": "debc217d-95e",
+    "blocked_at": "2026-06-25T05:50:56.595431",
     "safe_mode": true,
     "rule_applied": true
   },
   {
-    "ip": "194.165.16.0",
-    "reason": "C2 Connection - 194.165.16.0:4444",
-    "alert_id": "c34abfdc-766",
-    "blocked_at": "2026-04-15T16:12:10.619266",
-    "safe_mode": true,
-    "rule_applied": true
-  },
-  {
-    "ip": "192.168.1.200",
-    "reason": "Lateral Movement - wmic.exe",
-    "alert_id": "58bac7c1-d2b",
-    "blocked_at": "2026-04-15T16:12:10.696485",
+    "ip": "10.10.99.99",
+    "reason": "C2 Connection - 10.10.99.99:4444",
+    "alert_id": "d7479c91-51f",
+    "blocked_at": "2026-06-25T06:06:11.122907",
     "safe_mode": true,
     "rule_applied": true
   }
