@@ -44,8 +44,39 @@ def load_alerts(limit: int = 200, severity: Optional[str] = None) -> List[dict]:
 def clear_alerts():
     _ensure_files()
     with _lock:
+        # Clear alerts log
         with open(config.ALERT_LOG, "w") as f:
             json.dump([], f)
+        
+        # Clear risk log
+        with open(config.RISK_LOG, "w") as f:
+            json.dump([], f)
+        
+        # Clear response engine files
+        for path in (config.RESPONSE_LOG, config.BLOCKED_IPS, config.KILLED_PROCS, config.QUARANTINE_LOG):
+            try:
+                if os.path.exists(path):
+                    with open(path, "w") as f:
+                        json.dump([], f)
+            except Exception:
+                pass
+                
+        # Clear raw event logs
+        for path in (config.SYSMON_LOG, config.WINEVENT_LOG):
+            try:
+                if os.path.exists(path):
+                    with open(path, "w") as f:
+                        json.dump([], f)
+            except Exception:
+                pass
+
+    # Clear monitor in-memory state
+    try:
+        from core.monitor import clear_monitor_cache
+        clear_monitor_cache()
+    except Exception:
+        pass
+
 
 
 def alert_stats() -> dict:

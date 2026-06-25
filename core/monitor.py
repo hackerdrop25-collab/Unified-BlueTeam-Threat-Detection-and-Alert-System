@@ -151,6 +151,12 @@ def load_alerts_as_objects() -> list:
     return result
 
 
+def clear_monitor_cache():
+    global _processed_event_ids, _seen_alert_titles
+    _processed_event_ids.clear()
+    _seen_alert_titles.clear()
+
+
 # == Continuous monitor ====================================
 
 def run_monitor(interval_sec=5):

@@ -377,5 +377,105 @@
     "Computer": "WORKSTATION-01",
     "SubjectUserName": "attacker",
     "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:10.315647",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.114",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:11.315725",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.100",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:12.315750",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.116",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:13.315770",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.118",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:14.315800",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.101",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:15.315817",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.115",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:16.315831",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.112",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T05:02:17.315848",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.100",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T05:02:30.012900",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T05:25:04.252165",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T05:25:32.003795",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T05:45:41.797508",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
   }
 ]

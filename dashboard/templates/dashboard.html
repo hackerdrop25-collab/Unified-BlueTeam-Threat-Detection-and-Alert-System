@@ -676,6 +676,7 @@ async function clearAlerts(){
   document.getElementById('nav-badge-alerts').textContent='0';
   document.getElementById('alert-table-count').textContent='0 alerts';
   refreshStats({total:0,CRITICAL:0,HIGH:0,MEDIUM:0,LOW:0,by_detection:{}});
+  loadResponseSummary();
 }
 async function manualRefresh(){
   const[ar,sr]=await Promise.all([fetch('/api/alerts?limit=50'),fetch('/api/stats')]);

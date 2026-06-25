@@ -1,7 +1,7 @@
 [
   {
-    "alert_id": "ffcfb8d7-8ff",
-    "timestamp": "2026-04-15T16:12:09.713095",
+    "alert_id": "fe77b54d-1d5",
+    "timestamp": "2026-06-25T05:49:25.721039",
     "title": "Brute Force Attack Detected - attacker",
     "description": "5 failed logins for 'attacker' within 60s.",
     "severity": "MEDIUM",
@@ -12,18 +12,18 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "782baa86",
-      "d749bfd9",
-      "a6dd077f",
-      "00bb9af4",
-      "b7b5dfc6"
+      "0f6e5eda",
+      "eae31c51",
+      "cf2ff12e",
+      "af7ea711",
+      "cbf8468d"
     ],
     "recommended": "Lock account, investigate source IP, review auth logs.",
     "auto_response": "Block source IP; notify SOC."
   },
   {
-    "alert_id": "8865efad-4bb",
-    "timestamp": "2026-04-15T16:12:09.713487",
+    "alert_id": "1fcbf98b-c0d",
+    "timestamp": "2026-06-25T05:49:25.721227",
     "title": "Successful Login After 7 Failures - attacker",
     "description": "User 'attacker' logged in successfully after 7 failures. Possible credential stuffing.",
     "severity": "HIGH",
@@ -34,512 +34,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "3576ac4a"
+      "8fc02836"
     ],
     "recommended": "Verify with user; check MFA; review session activity.",
     "auto_response": "Force MFA re-challenge."
   },
   {
-    "alert_id": "64a0566b-d19",
-    "timestamp": "2026-04-15T16:12:09.713889",
-    "title": "Suspicious Process: powershell.exe",
-    "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "262599ce"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "623a58cf-c5e",
-    "timestamp": "2026-04-15T16:12:09.716128",
-    "title": "Suspicious Process: mimikatz.exe",
-    "description": "Process 'mimikatz.exe' spawned on WORKSTATION-01. Command: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "MEDIUM",
-    "risk_score": 50,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "5a7097ee"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "7528215d-367",
-    "timestamp": "2026-04-15T16:12:09.716198",
-    "title": "Privilege Escalation - attacker",
-    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "privilege_escalation",
-    "mitre_id": "T1068",
-    "mitre_tactic": "Privilege Escalation",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "9f3c8290"
-    ],
-    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
-    "auto_response": "Alert SOC lead; initiate privilege audit."
-  },
-  {
-    "alert_id": "ca269e1d-65e",
-    "timestamp": "2026-04-15T16:12:09.716504",
-    "title": "Persistence Mechanism Detected",
-    "description": "Modification to persistence location: hklm\\software\\microsoft\\windows\\currentversion\\run\\windowsupdate on WORKSTATION-01",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "persistence",
-    "mitre_id": "T1547",
-    "mitre_tactic": "Persistence",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "64a528ac"
-    ],
-    "recommended": "Review registry key / startup file; check if change is authorized.",
-    "auto_response": "Revert registry change; isolate host if unauthorized."
-  },
-  {
-    "alert_id": "c34abfdc-766",
-    "timestamp": "2026-04-15T16:12:09.716568",
-    "title": "C2 Connection - 194.165.16.0:4444",
-    "description": "Host WORKSTATION-01 connected to known-bad IP 194.165.16.0:4444 via powershell.exe.",
-    "severity": "CRITICAL",
-    "risk_score": 90,
-    "detection": "c2_connection",
-    "mitre_id": "T1071",
-    "mitre_tactic": "Command and Control",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "d999f149"
-    ],
-    "recommended": "Isolate host immediately; capture memory; start IR process.",
-    "auto_response": "Block IP at firewall; kill process; snapshot host."
-  },
-  {
-    "alert_id": "58bac7c1-d2b",
-    "timestamp": "2026-04-15T16:12:09.716646",
-    "title": "Lateral Movement - wmic.exe",
-    "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
-    "severity": "HIGH",
-    "risk_score": 75,
-    "detection": "lateral_movement",
-    "mitre_id": "T1021",
-    "mitre_tactic": "Lateral Movement",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "b18ef6b1"
-    ],
-    "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
-    "auto_response": "Isolate source host; notify IR."
-  },
-  {
-    "alert_id": "7daadc2b-ac9",
-    "timestamp": "2026-04-15T16:12:09.717742",
-    "title": "Credential Dumping Detected",
-    "description": "Credential dump activity via 'mimikatz.exe' on WORKSTATION-01. CMD: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "CRITICAL",
-    "risk_score": 95,
-    "detection": "credential_dump",
-    "mitre_id": "T1003",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "5a7097ee"
-    ],
-    "recommended": "Immediate host isolation; full IR engagement; credential rotation.",
-    "auto_response": "Kill process; isolate host; alert CISO."
-  },
-  {
-    "alert_id": "260c7fdb-6d5",
-    "timestamp": "2026-06-25T04:21:06.684341",
-    "title": "Brute Force Attack Detected - attacker",
-    "description": "5 failed logins for 'attacker' within 60s.",
-    "severity": "MEDIUM",
-    "risk_score": 65,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "bfcddc58",
-      "a4c0940e",
-      "a0e16f46",
-      "ee63d496",
-      "0293c2dd"
-    ],
-    "recommended": "Lock account, investigate source IP, review auth logs.",
-    "auto_response": "Block source IP; notify SOC."
-  },
-  {
-    "alert_id": "a813894c-549",
-    "timestamp": "2026-06-25T04:21:06.684433",
-    "title": "Successful Login After 7 Failures - attacker",
-    "description": "User 'attacker' logged in successfully after 7 failures. Possible credential stuffing.",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "5cfcb842"
-    ],
-    "recommended": "Verify with user; check MFA; review session activity.",
-    "auto_response": "Force MFA re-challenge."
-  },
-  {
-    "alert_id": "109b4c52-c3d",
-    "timestamp": "2026-06-25T04:21:06.684583",
-    "title": "Suspicious Process: powershell.exe",
-    "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "6c6672ce"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "62df128f-85d",
-    "timestamp": "2026-06-25T04:21:06.685294",
-    "title": "Suspicious Process: mimikatz.exe",
-    "description": "Process 'mimikatz.exe' spawned on WORKSTATION-01. Command: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "MEDIUM",
-    "risk_score": 50,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "03dc9688"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "1c0d7bda-d14",
-    "timestamp": "2026-06-25T04:21:06.685324",
-    "title": "Privilege Escalation - attacker",
-    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "privilege_escalation",
-    "mitre_id": "T1068",
-    "mitre_tactic": "Privilege Escalation",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "eae1bc9d"
-    ],
-    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
-    "auto_response": "Alert SOC lead; initiate privilege audit."
-  },
-  {
-    "alert_id": "04018cca-dce",
-    "timestamp": "2026-06-25T04:21:06.685440",
-    "title": "Persistence Mechanism Detected",
-    "description": "Modification to persistence location: hklm\\software\\microsoft\\windows\\currentversion\\run\\windowsupdate on WORKSTATION-01",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "persistence",
-    "mitre_id": "T1547",
-    "mitre_tactic": "Persistence",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "97492212"
-    ],
-    "recommended": "Review registry key / startup file; check if change is authorized.",
-    "auto_response": "Revert registry change; isolate host if unauthorized."
-  },
-  {
-    "alert_id": "4024991c-6b3",
-    "timestamp": "2026-06-25T04:21:06.685473",
-    "title": "C2 Connection - 194.165.16.0:4444",
-    "description": "Host WORKSTATION-01 connected to known-bad IP 194.165.16.0:4444 via powershell.exe.",
-    "severity": "CRITICAL",
-    "risk_score": 90,
-    "detection": "c2_connection",
-    "mitre_id": "T1071",
-    "mitre_tactic": "Command and Control",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "86b376c6"
-    ],
-    "recommended": "Isolate host immediately; capture memory; start IR process.",
-    "auto_response": "Block IP at firewall; kill process; snapshot host."
-  },
-  {
-    "alert_id": "98326578-08f",
-    "timestamp": "2026-06-25T04:21:06.685499",
-    "title": "Lateral Movement - wmic.exe",
-    "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
-    "severity": "HIGH",
-    "risk_score": 75,
-    "detection": "lateral_movement",
-    "mitre_id": "T1021",
-    "mitre_tactic": "Lateral Movement",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "ca919c93"
-    ],
-    "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
-    "auto_response": "Isolate source host; notify IR."
-  },
-  {
-    "alert_id": "50f166dd-330",
-    "timestamp": "2026-06-25T04:21:06.685840",
-    "title": "Credential Dumping Detected",
-    "description": "Credential dump activity via 'mimikatz.exe' on WORKSTATION-01. CMD: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "CRITICAL",
-    "risk_score": 95,
-    "detection": "credential_dump",
-    "mitre_id": "T1003",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "03dc9688"
-    ],
-    "recommended": "Immediate host isolation; full IR engagement; credential rotation.",
-    "auto_response": "Kill process; isolate host; alert CISO."
-  },
-  {
-    "alert_id": "ea4860ca-026",
-    "timestamp": "2026-06-25T04:21:47.638193",
-    "title": "Brute Force Attack Detected - attacker",
-    "description": "5 failed logins for 'attacker' within 60s.",
-    "severity": "MEDIUM",
-    "risk_score": 65,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "2e320c42",
-      "186df966",
-      "e9bac696",
-      "5fdc0a13",
-      "7da6d5c4"
-    ],
-    "recommended": "Lock account, investigate source IP, review auth logs.",
-    "auto_response": "Block source IP; notify SOC."
-  },
-  {
-    "alert_id": "4aab9712-32e",
-    "timestamp": "2026-06-25T04:21:47.638293",
-    "title": "Successful Login After 7 Failures - attacker",
-    "description": "User 'attacker' logged in successfully after 7 failures. Possible credential stuffing.",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "8b740861"
-    ],
-    "recommended": "Verify with user; check MFA; review session activity.",
-    "auto_response": "Force MFA re-challenge."
-  },
-  {
-    "alert_id": "2376c530-f80",
-    "timestamp": "2026-06-25T04:21:47.638449",
-    "title": "Suspicious Process: powershell.exe",
-    "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "3f61b75f"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "1280f7fb-e95",
-    "timestamp": "2026-06-25T04:21:47.639627",
-    "title": "Suspicious Process: mimikatz.exe",
-    "description": "Process 'mimikatz.exe' spawned on WORKSTATION-01. Command: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "MEDIUM",
-    "risk_score": 50,
-    "detection": "suspicious_process",
-    "mitre_id": "T1059",
-    "mitre_tactic": "Execution",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "a60a9482"
-    ],
-    "recommended": "Investigate parent process; check if process is expected.",
-    "auto_response": "Terminate process if risk > 75."
-  },
-  {
-    "alert_id": "b1daf424-ac7",
-    "timestamp": "2026-06-25T04:21:47.639660",
-    "title": "Privilege Escalation - attacker",
-    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
-    "severity": "HIGH",
-    "risk_score": 80,
-    "detection": "privilege_escalation",
-    "mitre_id": "T1068",
-    "mitre_tactic": "Privilege Escalation",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "6274666c"
-    ],
-    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
-    "auto_response": "Alert SOC lead; initiate privilege audit."
-  },
-  {
-    "alert_id": "06f577a1-abe",
-    "timestamp": "2026-06-25T04:21:47.639770",
-    "title": "Persistence Mechanism Detected",
-    "description": "Modification to persistence location: hklm\\software\\microsoft\\windows\\currentversion\\run\\windowsupdate on WORKSTATION-01",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "persistence",
-    "mitre_id": "T1547",
-    "mitre_tactic": "Persistence",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "8bd8698e"
-    ],
-    "recommended": "Review registry key / startup file; check if change is authorized.",
-    "auto_response": "Revert registry change; isolate host if unauthorized."
-  },
-  {
-    "alert_id": "6005c5d6-257",
-    "timestamp": "2026-06-25T04:21:47.639800",
-    "title": "C2 Connection - 194.165.16.0:4444",
-    "description": "Host WORKSTATION-01 connected to known-bad IP 194.165.16.0:4444 via powershell.exe.",
-    "severity": "CRITICAL",
-    "risk_score": 90,
-    "detection": "c2_connection",
-    "mitre_id": "T1071",
-    "mitre_tactic": "Command and Control",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "cac20c1c"
-    ],
-    "recommended": "Isolate host immediately; capture memory; start IR process.",
-    "auto_response": "Block IP at firewall; kill process; snapshot host."
-  },
-  {
-    "alert_id": "76ac2d30-32d",
-    "timestamp": "2026-06-25T04:21:47.639825",
-    "title": "Lateral Movement - wmic.exe",
-    "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
-    "severity": "HIGH",
-    "risk_score": 75,
-    "detection": "lateral_movement",
-    "mitre_id": "T1021",
-    "mitre_tactic": "Lateral Movement",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "cee82ff6"
-    ],
-    "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
-    "auto_response": "Isolate source host; notify IR."
-  },
-  {
-    "alert_id": "c8a2e3b2-e9b",
-    "timestamp": "2026-06-25T04:21:47.640159",
-    "title": "Credential Dumping Detected",
-    "description": "Credential dump activity via 'mimikatz.exe' on WORKSTATION-01. CMD: mimikatz.exe sekurlsa::logonpasswords exit",
-    "severity": "CRITICAL",
-    "risk_score": 95,
-    "detection": "credential_dump",
-    "mitre_id": "T1003",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "a60a9482"
-    ],
-    "recommended": "Immediate host isolation; full IR engagement; credential rotation.",
-    "auto_response": "Kill process; isolate host; alert CISO."
-  },
-  {
-    "alert_id": "6a0e9276-e5e",
-    "timestamp": "2026-06-25T04:25:58.635525",
-    "title": "Brute Force Attack Detected - attacker",
-    "description": "5 failed logins for 'attacker' within 60s.",
-    "severity": "MEDIUM",
-    "risk_score": 65,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "66ce84ed",
-      "5ca2ebf5",
-      "71227201",
-      "52df5d31",
-      "e03f3e1b"
-    ],
-    "recommended": "Lock account, investigate source IP, review auth logs.",
-    "auto_response": "Block source IP; notify SOC."
-  },
-  {
-    "alert_id": "156403d4-e58",
-    "timestamp": "2026-06-25T04:25:58.635875",
-    "title": "Successful Login After 7 Failures - attacker",
-    "description": "User 'attacker' logged in successfully after 7 failures. Possible credential stuffing.",
-    "severity": "HIGH",
-    "risk_score": 70,
-    "detection": "brute_force",
-    "mitre_id": "T1110",
-    "mitre_tactic": "Credential Access",
-    "hostname": "WORKSTATION-01",
-    "username": "attacker",
-    "source_events": [
-      "03a28fdd"
-    ],
-    "recommended": "Verify with user; check MFA; review session activity.",
-    "auto_response": "Force MFA re-challenge."
-  },
-  {
-    "alert_id": "c7a1e188-e19",
-    "timestamp": "2026-06-25T04:25:58.635945",
+    "alert_id": "8fe7306e-0eb",
+    "timestamp": "2026-06-25T05:49:25.721275",
     "title": "Successful Login After 31 Failures - attacker",
     "description": "User 'attacker' logged in successfully after 31 failures. Possible credential stuffing.",
     "severity": "HIGH",
@@ -550,14 +52,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "a0203afd"
+      "2ca2ea3c"
     ],
     "recommended": "Verify with user; check MFA; review session activity.",
     "auto_response": "Force MFA re-challenge."
   },
   {
-    "alert_id": "b664d323-ecf",
-    "timestamp": "2026-06-25T04:25:58.637048",
+    "alert_id": "aff615ab-e34",
+    "timestamp": "2026-06-25T05:49:25.721630",
     "title": "Suspicious Process: powershell.exe",
     "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
     "severity": "HIGH",
@@ -568,14 +70,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "8c3605a8"
+      "c82e66c2"
     ],
     "recommended": "Investigate parent process; check if process is expected.",
     "auto_response": "Terminate process if risk > 75."
   },
   {
-    "alert_id": "cbca3a39-816",
-    "timestamp": "2026-06-25T04:25:58.638874",
+    "alert_id": "1dce986c-42f",
+    "timestamp": "2026-06-25T05:49:25.723188",
     "title": "Suspicious Process: mimikatz.exe",
     "description": "Process 'mimikatz.exe' spawned on WORKSTATION-01. Command: mimikatz.exe sekurlsa::logonpasswords exit",
     "severity": "MEDIUM",
@@ -586,14 +88,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "226c55d8"
+      "e8615271"
     ],
     "recommended": "Investigate parent process; check if process is expected.",
     "auto_response": "Terminate process if risk > 75."
   },
   {
-    "alert_id": "d06a6857-e8f",
-    "timestamp": "2026-06-25T04:25:58.638955",
+    "alert_id": "6c88d6a7-d7d",
+    "timestamp": "2026-06-25T05:49:25.723237",
     "title": "Suspicious Process: powershell.exe",
     "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
     "severity": "HIGH",
@@ -604,14 +106,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "2efc701b"
+      "cba263ab"
     ],
     "recommended": "Investigate parent process; check if process is expected.",
     "auto_response": "Terminate process if risk > 75."
   },
   {
-    "alert_id": "1b4ff25b-bdc",
-    "timestamp": "2026-06-25T04:25:58.639066",
+    "alert_id": "b1291780-1b7",
+    "timestamp": "2026-06-25T05:49:25.723300",
     "title": "Suspicious Process: mimikatz.exe",
     "description": "Process 'mimikatz.exe' spawned on WORKSTATION-01. Command: mimikatz.exe sekurlsa::logonpasswords exit",
     "severity": "MEDIUM",
@@ -622,14 +124,50 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "4d9ff21e"
+      "3820b002"
     ],
     "recommended": "Investigate parent process; check if process is expected.",
     "auto_response": "Terminate process if risk > 75."
   },
   {
-    "alert_id": "d9464af3-46d",
-    "timestamp": "2026-06-25T04:25:58.639179",
+    "alert_id": "e8d4f526-9af",
+    "timestamp": "2026-06-25T05:49:25.723329",
+    "title": "Suspicious Process: powershell.exe",
+    "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "suspicious_process",
+    "mitre_id": "T1059",
+    "mitre_tactic": "Execution",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "b1a3a7d8"
+    ],
+    "recommended": "Investigate parent process; check if process is expected.",
+    "auto_response": "Terminate process if risk > 75."
+  },
+  {
+    "alert_id": "ce524130-855",
+    "timestamp": "2026-06-25T05:49:25.723357",
+    "title": "Suspicious Process: powershell.exe",
+    "description": "Process 'powershell.exe' spawned on WORKSTATION-01. Command: powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEA",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "suspicious_process",
+    "mitre_id": "T1059",
+    "mitre_tactic": "Execution",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "621616d6"
+    ],
+    "recommended": "Investigate parent process; check if process is expected.",
+    "auto_response": "Terminate process if risk > 75."
+  },
+  {
+    "alert_id": "fb7fce4b-139",
+    "timestamp": "2026-06-25T05:49:25.723411",
     "title": "Privilege Escalation - attacker",
     "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
     "severity": "HIGH",
@@ -640,14 +178,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "bf76f7b1"
+      "4339672e"
     ],
     "recommended": "Verify if privilege grant was authorized; review PAM logs.",
     "auto_response": "Alert SOC lead; initiate privilege audit."
   },
   {
-    "alert_id": "ea1d7740-2d3",
-    "timestamp": "2026-06-25T04:25:58.639225",
+    "alert_id": "fe15ff6b-388",
+    "timestamp": "2026-06-25T05:49:25.723451",
     "title": "Privilege Escalation - attacker",
     "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
     "severity": "HIGH",
@@ -658,14 +196,104 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "e36b1222"
+      "c47d7051"
     ],
     "recommended": "Verify if privilege grant was authorized; review PAM logs.",
     "auto_response": "Alert SOC lead; initiate privilege audit."
   },
   {
-    "alert_id": "e3e23ba5-efc",
-    "timestamp": "2026-06-25T04:25:58.639472",
+    "alert_id": "3bc04b41-27e",
+    "timestamp": "2026-06-25T05:49:25.723491",
+    "title": "Privilege Escalation - attacker",
+    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "privilege_escalation",
+    "mitre_id": "T1068",
+    "mitre_tactic": "Privilege Escalation",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "ecb5615d"
+    ],
+    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
+    "auto_response": "Alert SOC lead; initiate privilege audit."
+  },
+  {
+    "alert_id": "63c3f79a-a67",
+    "timestamp": "2026-06-25T05:49:25.723525",
+    "title": "Privilege Escalation - attacker",
+    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "privilege_escalation",
+    "mitre_id": "T1068",
+    "mitre_tactic": "Privilege Escalation",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "b271ade0"
+    ],
+    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
+    "auto_response": "Alert SOC lead; initiate privilege audit."
+  },
+  {
+    "alert_id": "8b1f2201-226",
+    "timestamp": "2026-06-25T05:49:25.723562",
+    "title": "Privilege Escalation - attacker",
+    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "privilege_escalation",
+    "mitre_id": "T1068",
+    "mitre_tactic": "Privilege Escalation",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "d59ba4af"
+    ],
+    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
+    "auto_response": "Alert SOC lead; initiate privilege audit."
+  },
+  {
+    "alert_id": "cc5b40fa-81d",
+    "timestamp": "2026-06-25T05:49:25.723706",
+    "title": "Privilege Escalation - attacker",
+    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "privilege_escalation",
+    "mitre_id": "T1068",
+    "mitre_tactic": "Privilege Escalation",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "470c69b5"
+    ],
+    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
+    "auto_response": "Alert SOC lead; initiate privilege audit."
+  },
+  {
+    "alert_id": "dfa3509a-580",
+    "timestamp": "2026-06-25T05:49:25.723747",
+    "title": "Privilege Escalation - attacker",
+    "description": "Special privileges assigned to 'attacker' on WORKSTATION-01.",
+    "severity": "HIGH",
+    "risk_score": 80,
+    "detection": "privilege_escalation",
+    "mitre_id": "T1068",
+    "mitre_tactic": "Privilege Escalation",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "ed79b312"
+    ],
+    "recommended": "Verify if privilege grant was authorized; review PAM logs.",
+    "auto_response": "Alert SOC lead; initiate privilege audit."
+  },
+  {
+    "alert_id": "7f920611-f7f",
+    "timestamp": "2026-06-25T05:49:25.724003",
     "title": "Persistence Mechanism Detected",
     "description": "Modification to persistence location: hklm\\software\\microsoft\\windows\\currentversion\\run\\windowsupdate on WORKSTATION-01",
     "severity": "HIGH",
@@ -676,14 +304,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "ee20309a"
+      "af94255d"
     ],
     "recommended": "Review registry key / startup file; check if change is authorized.",
     "auto_response": "Revert registry change; isolate host if unauthorized."
   },
   {
-    "alert_id": "401b4963-d0a",
-    "timestamp": "2026-06-25T04:25:58.639526",
+    "alert_id": "8d4ea69c-f77",
+    "timestamp": "2026-06-25T05:49:25.724052",
     "title": "Persistence Mechanism Detected",
     "description": "Modification to persistence location: hklm\\software\\microsoft\\windows\\currentversion\\run\\windowsupdate on WORKSTATION-01",
     "severity": "HIGH",
@@ -694,14 +322,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "5600ebd9"
+      "9f99c1ba"
     ],
     "recommended": "Review registry key / startup file; check if change is authorized.",
     "auto_response": "Revert registry change; isolate host if unauthorized."
   },
   {
-    "alert_id": "22d49072-d04",
-    "timestamp": "2026-06-25T04:25:58.643325",
+    "alert_id": "274b9b96-3c6",
+    "timestamp": "2026-06-25T05:49:25.724105",
     "title": "C2 Connection - 194.165.16.0:4444",
     "description": "Host WORKSTATION-01 connected to known-bad IP 194.165.16.0:4444 via powershell.exe.",
     "severity": "CRITICAL",
@@ -712,14 +340,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "760f94e6"
+      "3ab92b07"
     ],
     "recommended": "Isolate host immediately; capture memory; start IR process.",
     "auto_response": "Block IP at firewall; kill process; snapshot host."
   },
   {
-    "alert_id": "e6499925-8f8",
-    "timestamp": "2026-06-25T04:25:58.643858",
+    "alert_id": "4a7998fc-e29",
+    "timestamp": "2026-06-25T05:49:25.724144",
     "title": "C2 Connection - 185.220.101.0:4444",
     "description": "Host WORKSTATION-01 connected to known-bad IP 185.220.101.0:4444 via powershell.exe.",
     "severity": "CRITICAL",
@@ -730,14 +358,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "51d91075"
+      "69239cf4"
     ],
     "recommended": "Isolate host immediately; capture memory; start IR process.",
     "auto_response": "Block IP at firewall; kill process; snapshot host."
   },
   {
-    "alert_id": "9d3432d1-fe4",
-    "timestamp": "2026-06-25T04:25:58.644217",
+    "alert_id": "676d572b-2cf",
+    "timestamp": "2026-06-25T05:49:25.724196",
     "title": "Lateral Movement - wmic.exe",
     "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
     "severity": "HIGH",
@@ -748,14 +376,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "ed779e19"
+      "69dd2a0e"
     ],
     "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
     "auto_response": "Isolate source host; notify IR."
   },
   {
-    "alert_id": "3e41d9be-db5",
-    "timestamp": "2026-06-25T04:25:58.644276",
+    "alert_id": "dca4da6a-3bf",
+    "timestamp": "2026-06-25T05:49:25.724234",
     "title": "Lateral Movement - wmic.exe",
     "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
     "severity": "HIGH",
@@ -766,14 +394,32 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "28a49ece"
+      "39d0d876"
     ],
     "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
     "auto_response": "Isolate source host; notify IR."
   },
   {
-    "alert_id": "e4307cc8-479",
-    "timestamp": "2026-06-25T04:25:58.645475",
+    "alert_id": "1928bc43-51f",
+    "timestamp": "2026-06-25T05:49:25.724405",
+    "title": "Lateral Movement - wmic.exe",
+    "description": "'wmic.exe' used on WORKSTATION-01 to reach 192.168.1.200. Possible lateral movement.",
+    "severity": "HIGH",
+    "risk_score": 75,
+    "detection": "lateral_movement",
+    "mitre_id": "T1021",
+    "mitre_tactic": "Lateral Movement",
+    "hostname": "WORKSTATION-01",
+    "username": "attacker",
+    "source_events": [
+      "b14ecbad"
+    ],
+    "recommended": "Verify if remote admin is authorized; review SMB/WMI logs.",
+    "auto_response": "Isolate source host; notify IR."
+  },
+  {
+    "alert_id": "037fe1ad-840",
+    "timestamp": "2026-06-25T05:49:25.725179",
     "title": "Credential Dumping Detected",
     "description": "Credential dump activity via 'mimikatz.exe' on WORKSTATION-01. CMD: mimikatz.exe sekurlsa::logonpasswords exit",
     "severity": "CRITICAL",
@@ -784,14 +430,14 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "226c55d8"
+      "e8615271"
     ],
     "recommended": "Immediate host isolation; full IR engagement; credential rotation.",
     "auto_response": "Kill process; isolate host; alert CISO."
   },
   {
-    "alert_id": "977bcd16-fb7",
-    "timestamp": "2026-06-25T04:25:58.645679",
+    "alert_id": "a8a2da94-a93",
+    "timestamp": "2026-06-25T05:49:25.725602",
     "title": "Credential Dumping Detected",
     "description": "Credential dump activity via 'mimikatz.exe' on WORKSTATION-01. CMD: mimikatz.exe sekurlsa::logonpasswords exit",
     "severity": "CRITICAL",
@@ -802,7 +448,7 @@
     "hostname": "WORKSTATION-01",
     "username": "attacker",
     "source_events": [
-      "4d9ff21e"
+      "3820b002"
     ],
     "recommended": "Immediate host isolation; full IR engagement; credential rotation.",
     "auto_response": "Kill process; isolate host; alert CISO."
