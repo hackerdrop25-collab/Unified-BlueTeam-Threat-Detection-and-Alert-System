@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "EventID": "3",
+    "TimeCreated": "2026-06-25T08:28:27.165589",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "Image": "C:\\Windows\\System32\\wmic.exe",
+    "ProcessId": "8829",
+    "SourceIp": "192.168.1.50",
+    "DestinationIp": "192.168.1.200",
+    "DestinationPort": "135"
+  },
+  {
+    "EventID": "3",
+    "TimeCreated": "2026-06-25T08:28:42.222385",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ProcessId": "6450",
+    "SourceIp": "192.168.1.50",
+    "SourcePort": "61888",
+    "DestinationIp": "45.33.32.0",
+    "DestinationPort": "4444"
+  },
+  {
+    "EventID": "3",
+    "TimeCreated": "2026-06-25T08:29:41.923000",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ProcessId": "1077",
+    "SourceIp": "192.168.1.50",
+    "SourcePort": "50411",
+    "DestinationIp": "45.33.32.0",
+    "DestinationPort": "4444"
+  },
+  {
+    "EventID": "3",
+    "TimeCreated": "2026-06-25T08:30:10.540185",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "ProcessId": "3827",
+    "SourceIp": "192.168.1.50",
+    "SourcePort": "59723",
+    "DestinationIp": "194.165.16.0",
+    "DestinationPort": "4444"
+  },
+  {
+    "EventID": "13",
+    "TimeCreated": "2026-06-25T08:30:30.886265",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdate",
+    "Details": "C:\\Users\\Public\\backdoor.exe"
+  },
+  {
+    "EventID": "13",
+    "TimeCreated": "2026-06-25T08:30:56.271313",
+    "Computer": "WORKSTATION-01",
+    "User": "attacker",
+    "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdate",
+    "Details": "C:\\Users\\Public\\backdoor.exe"
+  }
+]
