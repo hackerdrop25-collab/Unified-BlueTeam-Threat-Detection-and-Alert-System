@@ -18,5 +18,15 @@
     "safe_mode": true,
     "actually_killed": true,
     "pids_killed": []
+  },
+  {
+    "process_name": "suspicious_process.exe",
+    "pid": 0,
+    "reason": "C2 Connection - 45.33.32.0:4444",
+    "alert_id": "9750fce5-ca4",
+    "killed_at": "2026-06-25T06:15:41.211865",
+    "safe_mode": true,
+    "actually_killed": true,
+    "pids_killed": []
   }
 ]

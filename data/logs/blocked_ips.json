@@ -14,5 +14,13 @@
     "blocked_at": "2026-06-25T06:06:11.122907",
     "safe_mode": true,
     "rule_applied": true
+  },
+  {
+    "ip": "45.33.32.0",
+    "reason": "C2 Connection - 45.33.32.0:4444",
+    "alert_id": "9750fce5-ca4",
+    "blocked_at": "2026-06-25T06:15:41.184882",
+    "safe_mode": true,
+    "rule_applied": true
   }
 ]
