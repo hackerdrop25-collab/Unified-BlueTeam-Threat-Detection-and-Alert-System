@@ -292,5 +292,90 @@
     "IpAddress": "192.168.1.115",
     "LogonType": "3",
     "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:15.125400",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.114",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:16.125447",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.118",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:17.125464",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.109",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:18.125476",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.107",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:19.125486",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.108",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:20.125496",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.106",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4625",
+    "TimeCreated": "2026-06-25T04:22:21.125505",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.112",
+    "LogonType": "3",
+    "SubStatus": "0xC000006A"
+  },
+  {
+    "EventID": "4624",
+    "TimeCreated": "2026-06-25T04:22:27.125522",
+    "Computer": "WORKSTATION-01",
+    "TargetUserName": "attacker",
+    "IpAddress": "192.168.1.110",
+    "LogonType": "3"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T04:22:22.225743",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
+  },
+  {
+    "EventID": "4672",
+    "TimeCreated": "2026-06-25T04:26:54.656313",
+    "Computer": "WORKSTATION-01",
+    "SubjectUserName": "attacker",
+    "PrivilegeList": "SeDebugPrivilege\nSeTcbPrivilege\nSeImpersonatePrivilege"
   }
 ]

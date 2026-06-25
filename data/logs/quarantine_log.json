@@ -7,5 +7,41 @@
     "quarantined_at": "2026-04-15T16:12:10.554675",
     "safe_mode": true,
     "restored": false
+  },
+  {
+    "original_path": "unknown_suspicious_file",
+    "quarantine_path": "C:\\Users\\Naveen\\Documents\\blueteam_soc_final.zip2\\blueteam_soc_fixed\\data\\quarantine\\20260625_042107_unknown_suspicious_file.qtn",
+    "reason": "Persistence Mechanism Detected",
+    "alert_id": "04018cca-dce",
+    "quarantined_at": "2026-06-25T04:21:07.807362",
+    "safe_mode": true,
+    "restored": false
+  },
+  {
+    "original_path": "unknown_suspicious_file",
+    "quarantine_path": "C:\\Users\\Naveen\\Documents\\blueteam_soc_final.zip2\\blueteam_soc_fixed\\data\\quarantine\\20260625_042148_unknown_suspicious_file.qtn",
+    "reason": "Persistence Mechanism Detected",
+    "alert_id": "06f577a1-abe",
+    "quarantined_at": "2026-06-25T04:21:48.625117",
+    "safe_mode": true,
+    "restored": false
+  },
+  {
+    "original_path": "unknown_suspicious_file",
+    "quarantine_path": "C:\\Users\\Naveen\\Documents\\blueteam_soc_final.zip2\\blueteam_soc_fixed\\data\\quarantine\\20260625_042605_unknown_suspicious_file.qtn",
+    "reason": "Persistence Mechanism Detected",
+    "alert_id": "e3e23ba5-efc",
+    "quarantined_at": "2026-06-25T04:26:05.122376",
+    "safe_mode": true,
+    "restored": false
+  },
+  {
+    "original_path": "unknown_suspicious_file",
+    "quarantine_path": "C:\\Users\\Naveen\\Documents\\blueteam_soc_final.zip2\\blueteam_soc_fixed\\data\\quarantine\\20260625_042605_unknown_suspicious_file.qtn",
+    "reason": "Persistence Mechanism Detected",
+    "alert_id": "401b4963-d0a",
+    "quarantined_at": "2026-06-25T04:26:05.205640",
+    "safe_mode": true,
+    "restored": false
   }
 ]

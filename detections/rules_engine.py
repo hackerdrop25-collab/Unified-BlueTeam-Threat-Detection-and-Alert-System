@@ -2,12 +2,18 @@
 #   detections/rules_engine.py - All detection rules
 # ============================================================
 
+import sys
+import os
+# Ensure project root is on path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import re
 from collections import defaultdict
 from datetime import datetime, timedelta
 from typing import List, Tuple
 from core.event_model import SecurityEvent, Alert
 import config
+
 
 
 # == Helpers ===============================================
@@ -317,3 +323,28 @@ def run_all_rules(events: List[SecurityEvent]) -> List[Alert]:
         except Exception as ex:
             print(f"[RULE ERROR] {rule_fn.__name__}: {ex}")
     return all_alerts
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    # Add project root path to imports
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from parsers.log_parser import load_all_events
+    from core.monitor import _print_alert
+    
+    print("\n" + "="*70)
+    print("  RUNNING RULES ENGINE ON ALL EVENTS...")
+    print("="*70)
+    
+    events = load_all_events()
+    print(f"Loaded {len(events)} events from logs.")
+    
+    alerts = run_all_rules(events)
+    print(f"\nRules completed. Generated {len(alerts)} alerts:")
+    
+    for a in alerts:
+        _print_alert(a)
+    
+    print("\nExecution complete.")
+
